@@ -23,3 +23,16 @@ Calvin Soda-Pop uses 3 key features of Firebase. Our database is stored in Fires
 To create an app for the web frontend, click the `</>` icon to start an app for web.
 
 ![image](https://user-images.githubusercontent.com/55499121/161828460-9a8bc2b4-a42b-4e12-8f32-7f70cac78707.png)
+
+Name the app something descriptive and check the box to set up Firebase Hosting if you are planning on using Firebase to host your frontend (might as well, right?) Don't worry, you can always add Hosting later if you're not sure. If you are starting your own frontend, follow the steps to install the Firebase SDK. If you are using the one from this repo, we'll cover those steps when we go over setting up the Angular project.
+
+# Setting up the Service Account
+
+Alright, here is where things get interesting and things start to feel a little hacky. The client running on the Raspberry Pi talks to Firebase using Google's REST API. If you are unfamiliar with REST API's, its basically just a way to access information on a server at various URL endpoints using HTTP methods. More on that later. To access the database with the REST API, we need to create a service account that has access to the project and can access data on our behalf. We don't want just anyone being able to mess with our data!
+
+To create the service account, follow [these instructions](https://developers.google.com/identity/protocols/oauth2/service-account) from Google's documentation. When creating the service account, be sure to add the `Cloud Datastore User` role so that the account will have read/write access to your Firestore database.
+
+![image](https://user-images.githubusercontent.com/55499121/161832627-f2879ba0-09b5-4e2d-9003-5116a9067207.png)
+
+# Work in progress... To be continued...
+

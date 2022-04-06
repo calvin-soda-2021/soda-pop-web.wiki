@@ -1,4 +1,4 @@
-This guide will explain step by step how to build a Firebase project in the context of Calvin Soda-Pop, should it every be necessary to start from scratch. This guide may also be useful to anyone building a similar project who wants to use this stack.
+This guide will explain step by step how to build a Firebase project in the context of Calvin Soda-Pop, should it ever be necessary to start from scratch. This guide may also be useful to anyone building a similar project who wants to use this stack.
 
 # Creating the Project
 

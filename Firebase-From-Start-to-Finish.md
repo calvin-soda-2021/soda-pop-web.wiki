@@ -28,7 +28,9 @@ Name the app something descriptive and check the box to set up Firebase Hosting 
 
 # Setting up the Service Account
 
-Alright, here is where things get interesting and things start to feel a little hacky. The client running on the Raspberry Pi talks to Firebase using Google's REST API. If you are unfamiliar with REST API's, its basically just a way to access information on a server at various URL endpoints using HTTP methods. More on that later. To access the database with the REST API, we need to create a service account that has access to the project and can access data on our behalf. We don't want just anyone being able to mess with our data!
+Alright, here is where things get interesting and things start to feel a little hacky. The client running on the Raspberry Pi talks to Firebase using Google's REST API. This is because we could not figure out a way to get the Firebase Python SDK running on the Raspberry Pi (which uses Python for the Soda-Machine client). Believe me, we tried.  
+
+If you are unfamiliar with REST API's, it's basically just a way to access information on a server at various URL endpoints using HTTP methods. More on that later. To access the database with the REST API, we need to create a service account that has access to the project and can access data on our behalf. We don't want just anyone being able to mess with our data!
 
 To create the service account, follow [these instructions](https://developers.google.com/identity/protocols/oauth2/service-account) from Google's documentation. When creating the service account, be sure to add the `Cloud Datastore User` role so that the account will have read/write access to your Firestore database.
 
@@ -40,7 +42,7 @@ Once you have created the service account, you will need to get a key for it. Th
 
 WARNING: IT IS IMPERATIVE THAT THIS PRIVATE KEY DOES NOT GET CHECKED INTO A REPOSITORY!  
 
-Anybody or anything with the private key file has full access to the data in your Firestore database. Ideally, download this key directly to the device that will be using it. If that is not any option, copy it through a secure, direct channel. Again, never check this file into your repository. If this key gets checked into a repository or is otherwise leaked, follow these steps to generate a new key. First, go back the management page for your service account. On the `Keys` tab, click the trash icon for the key you created to delete it. Then, follow the steps to create a new key from above.
+Anybody or anything with the private key file has full access to the data in your Firestore database. Ideally, download this key directly to the device that will be using it. If that is not an option, copy it through a secure, direct channel. Again, never check this file into your repository. If this key gets checked into a repository or is otherwise leaked, follow these steps to generate a new key. First, go back the management page for your service account. On the `Keys` tab, click the trash icon for the key you created to delete it. Then, follow the steps to create a new key from above.
 
 ![image](https://user-images.githubusercontent.com/55499121/161876308-c0c30409-44da-4247-94f6-740cda4fe249.png)
 
@@ -49,6 +51,3 @@ With this service account, you are now ready to make authorized requests to your
 # Work in progress
 
 Still to come: steps to set up Firebase in an Angular project and how to configure hosting.
-
-
-

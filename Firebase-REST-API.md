@@ -1,6 +1,4 @@
-# Calvin Soda-Pop REST API reference
-
-Calvin Soda-Pop is built on Firebase's Firestore database which is a "cloud-hosted, horizontally-scalable, no-sql, realtime database" (their words, not mine). Google supplies a REST API which can be used for basic querying. General documentation can be found here: https://firebase.google.com/docs/firestore/use-rest-api.
+Calvin Soda-Pop is built on Firebase's Firestore database which is a "cloud-hosted, horizontally-scalable, no-sql, realtime database" (their words, not mine). Google supplies a REST API which can be used for basic querying. General documentation can be found here: https://firebase.google.com/docs/firestore/use-rest-api. For information regarding the specific setup of our Firebase project, see [this wiki page](./Firebase-From-Start-to-Finish).
 
 ## Basic CRUD over HTTP
 
@@ -30,9 +28,7 @@ Select the `calvin-soda-pop` project, then select the `firestore-rest` service a
 
 ### Generating an access-token
 
-To generate an API access token using the service account's private key, use the [`get-token.py`](get-token.py) script found in this directory. In its current state, 
-the script prints the token and its expiration date to the command line. When submitting data to the REST API, this token must be included. To do this,
-add a header field to your HTTP request called `Authorization` with the value `Bearer TOKEN` where `TOKEN` is the value of the access token (it will be a long string of gibberish, that's ok)
+I have created the `get-token.py` script as an example for how to generate an API access token using the service account's private key. It can be found on [this wiki page](./Access-token-script-example). In its current state, the script prints the token and its expiration date to the command line. When submitting data to the REST API, this token must be included. To do this, add a header field to your HTTP request called `Authorization` with the value `Bearer TOKEN` where `TOKEN` is the value of the access token (it will be a long string of gibberish, that's ok).
 
 ##  Writing data
 

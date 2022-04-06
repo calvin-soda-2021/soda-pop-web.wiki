@@ -46,7 +46,7 @@ Anybody or anything with the private key file has full access to the data in you
 
 ![image](https://user-images.githubusercontent.com/55499121/161876308-c0c30409-44da-4247-94f6-740cda4fe249.png)
 
-With this service account, you are now ready to make authorized requests to your Firestore database using Google's REST API. See [this page](../Firebase-REST-API) for details on our implementation.
+With this service account, you are now ready to make authorized requests to your Firestore database using Google's REST API. See [this page](./Firebase-REST-API) for details on our implementation.
 
 # Work in progress
 

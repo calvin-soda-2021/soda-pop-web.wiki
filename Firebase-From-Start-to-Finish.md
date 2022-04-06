@@ -34,5 +34,21 @@ To create the service account, follow [these instructions](https://developers.go
 
 ![image](https://user-images.githubusercontent.com/55499121/161832627-f2879ba0-09b5-4e2d-9003-5116a9067207.png)
 
-# Work in progress... To be continued...
+Once you have created the service account, you will need to get a key for it. This process generates a public/private key pair so that the client on the Raspberry Pi can act on behalf of this service account. To do this, select the service account you just created from the list of service accounts, then go to the `Keys` tab. Select `Add Key`, then `Create new key`. Select the `JSON` option. This will download the private key file to your computer while keeping the public key in the cloud.
+
+![image](https://user-images.githubusercontent.com/55499121/161873797-58a87255-808a-4c35-ad85-53096bb66c09.png)
+
+WARNING: IT IS IMPERATIVE THAT THIS PRIVATE KEY DOES NOT GET CHECKED INTO A REPOSITORY!  
+
+Anybody or anything with the private key file has full access to the data in your Firestore database. Ideally, download this key directly to the device that will be using it. If that is not any option, copy it through a secure, direct channel. Again, never check this file into your repository. If this key gets checked into a repository or is otherwise leaked, follow these steps to generate a new key. First, go back the management page for your service account. On the `Keys` tab, click the trash icon for the key you created to delete it. Then, follow the steps to create a new key from above.
+
+![image](https://user-images.githubusercontent.com/55499121/161876308-c0c30409-44da-4247-94f6-740cda4fe249.png)
+
+With this service account, you are now ready to make authorized requests to your Firestore database using Google's REST API. See [this page](../Firebase-REST-API) for details on our implementation.
+
+# Work in progress
+
+Still to come: steps to set up Firebase in an Angular project and how to configure hosting.
+
+
 
